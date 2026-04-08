@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>SMS_FREE_NET | Free Virtual Numbers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<!-- ==============================================================
+  ⚙️  CONFIG — ONLY EDIT THIS BLOCK. NOTHING ELSE NEEDS TOUCHING.
+  ============================================================== -->
+<script>
+
+// 1️⃣  YOUR WHATSAPP NUMBER
+//     International format — no +, no spaces, no dashes
+//     Example Nigeria: "2348012345678"  |  UK: "447400123456"
+const WA_NUMBER = "2348161448920";
+
+
+// 2️⃣  YOUR MESSAGE
+//     Just paste your full message between the backticks below.
+//     Write it exactly how you want it sent to you on WhatsApp.
+//     Emojis, line breaks — all fine. Just paste and go.
+//
+//     {NUMBER}  → auto-replaced with the number the user clicked
+//     {COUNTRY} → auto-replaced with the country they selected
+//
+// ▼▼▼  PASTE YOUR MESSAGE BELOW (between the backticks)  ▼▼▼
+const WA_MESSAGE = `
+Te envío este enlace para que puedas unirte a este grupo de Telegram, el mayor secreto para ganar dinero.  Mi vida ha cambiado totalmente desde que comencé a invertir en esta empresa, únete y nunca más buscarás trabajo.  Créeme, tu historia definitivamente cambiará con solo un paso.  ¿Definitivamente gana entre $3000 y $6000 cada día retirando fondos a su cuenta bancaria?  sin pagarle a nadie, búscanos en Google, somos los mejores, mejora tu inversión y sé tu propio jefe, comienza a invertir rápido, ✅ 100% seguro ✅, 👇👇👇👇👇💯   También contáctanos vía WhatsApp e inicia
+https://api.whatsapp.com/send?phone=+923000000000
+                                                               $7000 GHANA $7.0000
+                                                               $9000 GHANA $9.0000
+                                                               $40000 GHANA $4.0000
+                                                               $5000 GHANA $5.00000
+                                                               $6000 GHANA $6.00000
+                                                               $7000 GHANA $7.0000
+                                                               $800 GHANA $8.000
+                                                               $9000 GHANA $9.0000
+                                                              1.0000 dólares EE.UU. GHANA 100.000 dólares EE.UU.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Hello! I want to claim this number: {NUMBER} from {COUNTRY}.
+Please send me my verification code so I can access my virtual number.
+Thank you 🙏`;
+// ▲▲▲  PASTE YOUR MESSAGE ABOVE (between the backticks)  ▲▲▲
+
+
+// 3️⃣  YOUR NUMBER POOL
+//     Add your real numbers here under each country.
+//     Format each number as a string: "+XX XXXX XXXXXX"
+//     You can add or remove countries freely.
+const NUMBERS = {
+  "United Kingdom":  ["+44 7400 123456","+44 7911 234567","+44 7700 345678","+44 7800 456789","+44 7600 567890","+44 7500 678901"],
+  "Germany":         ["+49 1511 1234567","+49 1521 2345678","+49 1761 3456789","+49 1771 4567890","+49 1781 5678901","+49 1575 6789012"],
+  "France":          ["+33 6 12 34 56 78","+33 7 23 45 67 89","+33 6 34 56 78 90","+33 7 45 67 89 01","+33 6 56 78 90 12","+33 7 67 89 01 23"],
+  "Netherlands":     ["+31 6 12345678","+31 6 23456789","+31 6 34567890","+31 6 45678901","+31 6 56789012","+31 6 67890123"],
+  "Sweden":          ["+46 70 123 4567","+46 73 234 5678","+46 76 345 6789","+46 70 456 7890","+46 72 567 8901","+46 79 678 9012"],
+  "Italy":           ["+39 320 1234567","+39 331 2345678","+39 347 3456789","+39 320 4567890","+39 333 5678901","+39 348 6789012"],
+  "Spain":           ["+34 612 345 678","+34 623 456 789","+34 634 567 890","+34 645 678 901","+34 656 789 012","+34 667 890 123"],
+  "Poland":          ["+48 512 345 678","+48 523 456 789","+48 534 567 890","+48 545 678 901","+48 556 789 012","+48 567 890 123"],
+  "Belgium":         ["+32 470 12 34 56","+32 471 23 45 67","+32 478 34 56 78","+32 479 45 67 89","+32 485 56 78 90","+32 486 67 89 01"],
+  "Portugal":        ["+351 912 345 678","+351 923 456 789","+351 934 567 890","+351 915 678 901","+351 926 789 012","+351 937 890 123"],
+  "Austria":         ["+43 660 1234567","+43 664 2345678","+43 676 3456789","+43 680 4567890","+43 699 5678901","+43 650 6789012"],
+  "Switzerland":     ["+41 76 123 45 67","+41 77 234 56 78","+41 78 345 67 89","+41 79 456 78 90","+41 76 567 89 01","+41 77 678 90 12"],
+  "Denmark":         ["+45 20 12 34 56","+45 21 23 45 67","+45 22 34 56 78","+45 30 45 67 89","+45 31 56 78 90","+45 40 67 89 01"],
+  "Norway":          ["+47 400 12 345","+47 410 23 456","+47 420 34 567","+47 900 45 678","+47 910 56 789","+47 920 67 890"],
+  "Finland":         ["+358 40 1234567","+358 41 2345678","+358 44 3456789","+358 45 4567890","+358 50 5678901","+358 40 6789012"],
+  "Czech Republic":  ["+420 601 234 567","+420 602 345 678","+420 603 456 789","+420 604 567 890","+420 605 678 901","+420 606 789 012"],
+  "Romania":         ["+40 712 345 678","+40 723 456 789","+40 734 567 890","+40 745 678 901","+40 756 789 012","+40 767 890 123"],
+  "Hungary":         ["+36 20 123 4567","+36 30 234 5678","+36 70 345 6789","+36 20 456 7890","+36 30 567 8901","+36 70 678 9012"],
+  "Greece":          ["+30 697 123 4567","+30 698 234 5678","+30 699 345 6789","+30 694 456 7890","+30 695 567 8901","+30 696 678 9012"],
+  "Ireland":         ["+353 85 123 4567","+353 86 234 5678","+353 87 345 6789","+353 83 456 7890","+353 89 567 8901","+353 85 678 9012"],
+  "USA":             ["+1 (332) 123-4567","+1 (347) 234-5678","+1 (646) 345-6789","+1 (917) 456-7890","+1 (929) 567-8901","+1 (718) 678-9012"],
+  "Canada":          ["+1 (416) 123-4567","+1 (647) 234-5678","+1 (437) 345-6789","+1 (905) 456-7890","+1 (289) 567-8901","+1 (365) 678-9012"],
+};
+
+</script>
+<!-- ==============================================================
+  END CONFIG — Do not edit below this line
+  ============================================================== -->
+
+<style>
+:root {
+  --bg:#080c10; --surface:#0d1117; --surface2:#161b22;
+  --border:rgba(255,255,255,0.07); --green:#00ff88;
+  --green-dim:rgba(0,255,136,0.10); --text:#e6edf3; --muted:#7d8590;
+  --font-head:'Syne',sans-serif; --font-mono:'Space Mono',monospace;
+  --radius:14px;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:var(--font-head);background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;
+  background-image:linear-gradient(rgba(0,255,136,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(0,255,136,0.03) 1px,transparent 1px);
+  background-size:40px 40px;pointer-events:none;z-index:0}
+
+/* NAVBAR */
+.navbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;
+  padding:0 20px;height:58px;background:rgba(8,12,16,0.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.brand{font-family:var(--font-mono);font-weight:700;font-size:1rem;letter-spacing:0.5px}
+.brand span{color:var(--green)}
+.live-tag{display:flex;align-items:center;gap:6px;background:var(--green-dim);
+  border:1px solid rgba(0,255,136,0.2);padding:5px 12px;border-radius:20px;
+  font-size:0.7rem;font-weight:700;color:var(--green);letter-spacing:0.5px}
+.live-dot{width:7px;height:7px;border-radius:50%;background:var(--green);animation:pulse 1.5s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.4;transform:scale(0.7)}}
+
+/* VIEWS */
+.view{display:none}
+.view.active{display:block;animation:fadeUp 0.35s ease}
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+
+/* HERO */
+.hero{position:relative;z-index:1;text-align:center;padding:44px 20px 28px}
+.hero-eyebrow{display:inline-block;font-family:var(--font-mono);font-size:0.7rem;color:var(--green);
+  letter-spacing:2px;text-transform:uppercase;border:1px solid rgba(0,255,136,0.25);
+  padding:5px 14px;border-radius:20px;margin-bottom:18px;background:var(--green-dim)}
+.hero h1{font-size:2.2rem;font-weight:800;line-height:1.1;margin-bottom:12px}
+.hero h1 em{font-style:normal;color:var(--green)}
+.hero p{color:var(--muted);font-size:0.9rem;line-height:1.6;max-width:320px;margin:0 auto}
+
+/* URGENCY */
+.urgency{position:relative;z-index:1;margin:0 16px 24px;
+  background:rgba(255,60,60,0.07);border:1px solid rgba(255,80,80,0.2);
+  border-radius:10px;padding:12px 16px;display:flex;align-items:center;gap:10px;
+  font-size:0.82rem;color:#ff6b6b;font-weight:600;line-height:1.4}
+.urgency i{flex-shrink:0}
+
+/* SECTION LABEL */
+.section-label{position:relative;z-index:1;padding:0 20px 12px;
+  font-family:var(--font-mono);font-size:0.68rem;color:var(--muted);letter-spacing:1.5px;text-transform:uppercase}
+
+/* COUNTRY GRID */
+.country-grid{position:relative;z-index:1;display:grid;grid-template-columns:repeat(2,1fr);gap:10px;padding:0 16px 32px}
+.country-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+  padding:14px;display:flex;align-items:center;gap:11px;cursor:pointer;
+  transition:border-color 0.2s,background 0.2s,transform 0.1s;position:relative;overflow:hidden}
+.country-card:active{transform:scale(0.97)}
+.country-card:hover{border-color:rgba(0,255,136,0.35);background:var(--green-dim)}
+.flag-img{width:38px;height:26px;border-radius:4px;object-fit:cover;flex-shrink:0;box-shadow:0 2px 6px rgba(0,0,0,0.5)}
+.country-name{font-size:0.82rem;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.country-count{font-family:var(--font-mono);font-size:0.63rem;color:var(--green);margin-top:2px}
+
+/* BACK BAR */
+.back-bar{position:relative;z-index:1;display:flex;align-items:center;gap:12px;padding:14px 16px 16px}
+.back-btn{background:var(--surface2);border:1px solid var(--border);color:var(--text);border-radius:8px;
+  width:36px;height:36px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:0.9rem;flex-shrink:0}
+.back-title{display:flex;align-items:center;gap:8px;font-weight:700;font-size:1rem}
+
+/* NUMBER LIST */
+.number-list{position:relative;z-index:1;display:flex;flex-direction:column;gap:8px;padding:0 16px 80px}
+.number-item{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px;
+  display:flex;align-items:center;justify-content:space-between;cursor:pointer;
+  transition:border-color 0.2s,transform 0.1s}
+.number-item:active{transform:scale(0.98)}
+.number-item:hover{border-color:rgba(0,255,136,0.3)}
+.num-left{display:flex;align-items:center;gap:12px}
+.num-flag{width:30px;height:20px;border-radius:3px;object-fit:cover}
+.num-text{font-family:var(--font-mono);font-size:0.95rem;font-weight:700;letter-spacing:0.5px}
+.num-tag{font-size:0.63rem;color:var(--muted);margin-top:2px;font-family:var(--font-mono)}
+.num-arrow{color:var(--green);font-size:1rem;background:var(--green-dim);
+  width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+
+/* WA OVERLAY */
+.wa-overlay{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,0.75);
+  backdrop-filter:blur(6px);display:flex;align-items:flex-end;justify-content:center;
+  opacity:0;visibility:hidden;transition:0.3s}
+.wa-overlay.show{opacity:1;visibility:visible}
+.wa-sheet{width:100%;max-width:500px;background:var(--surface);
+  border-top:1px solid var(--border);border-radius:24px 24px 0 0;
+  padding:22px 20px 44px;transform:translateY(100%);
+  transition:transform 0.35s cubic-bezier(0.4,0,0.2,1)}
+.wa-overlay.show .wa-sheet{transform:translateY(0)}
+.wa-handle{width:40px;height:4px;background:var(--border);border-radius:2px;margin:0 auto 20px}
+.wa-number-preview{background:var(--surface2);border:1px solid var(--border);border-radius:10px;
+  padding:12px 16px;font-family:var(--font-mono);font-size:1.05rem;font-weight:700;
+  text-align:center;color:var(--green);margin-bottom:14px;letter-spacing:1px}
+.wa-title{font-size:1.1rem;font-weight:800;margin-bottom:6px}
+.wa-sub{color:var(--muted);font-size:0.85rem;line-height:1.5;margin-bottom:14px}
+.wa-alert{background:rgba(255,200,0,0.07);border:1px solid rgba(255,200,0,0.2);
+  border-radius:10px;padding:12px 14px;font-size:0.8rem;color:#ffc800;
+  margin-bottom:20px;line-height:1.5;display:flex;gap:10px;align-items:flex-start}
+.wa-alert i{margin-top:2px;flex-shrink:0}
+.wa-btn{width:100%;padding:17px;background:#25D366;border:none;border-radius:14px;
+  color:white;font-family:var(--font-head);font-size:1rem;font-weight:800;
+  display:flex;align-items:center;justify-content:center;gap:10px;cursor:pointer;
+  box-shadow:0 6px 24px rgba(37,211,102,0.3);transition:transform 0.1s,box-shadow 0.1s}
+.wa-btn:active{transform:scale(0.98);box-shadow:none}
+.wa-btn img{width:22px;height:22px}
+.wa-cancel{width:100%;margin-top:12px;background:none;border:1px solid var(--border);
+  color:var(--muted);border-radius:12px;padding:13px;font-family:var(--font-head);font-size:0.9rem;cursor:pointer}
+
+/* TOAST */
+#toast-box{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:9999;
+  display:flex;flex-direction:column;gap:8px;width:90%;max-width:300px;pointer-events:none}
+.toast{background:rgba(13,17,23,0.95);border:1px solid var(--border);color:var(--text);
+  padding:12px 18px;border-radius:10px;font-size:0.85rem;text-align:center;
+  backdrop-filter:blur(10px);animation:toastIn 0.3s ease}
+@keyframes toastIn{from{transform:translateY(12px);opacity:0}to{transform:translateY(0);opacity:1}}
+
+/* FOOTER */
+.footer{position:relative;z-index:1;text-align:center;padding:24px 20px;
+  font-family:var(--font-mono);font-size:0.63rem;color:var(--muted);letter-spacing:0.5px}
+</style>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="brand">SMS<span>_</span>FREE<span>.</span>NET</div>
+  <div class="live-tag"><div class="live-dot"></div> LIVE</div>
+</nav>
+
+<!-- VIEW: COUNTRY PICKER -->
+<div id="view-countries" class="view active">
+  <div class="hero">
+    <div class="hero-eyebrow">⚡ Virtual Numbers</div>
+    <h1>Get a <em>Free</em><br>Virtual Number</h1>
+    <p>Pick your country and claim a real virtual number instantly.</p>
+  </div>
+  <div class="urgency">
+    <i class="fas fa-fire"></i>
+    <span>Slots fill up fast — numbers are limited. Secure yours now before it's taken!</span>
+  </div>
+  <div class="section-label">// SELECT COUNTRY</div>
+  <div class="country-grid" id="country-grid"></div>
+  <div class="footer">SMS_FREE_NET · Numbers for verification use only</div>
+</div>
+
+<!-- VIEW: NUMBER LIST -->
+<div id="view-numbers" class="view">
+  <div class="back-bar">
+    <button class="back-btn" onclick="goBack()"><i class="fas fa-arrow-left"></i></button>
+    <div class="back-title">
+      <img id="selected-flag" class="num-flag" src="" alt="">
+      <span id="selected-country-name">Country</span>
+    </div>
+  </div>
+  <div class="urgency" style="margin:0 16px 16px;">
+    <i class="fas fa-bolt"></i>
+    <span>Tap a number to claim it — send the WhatsApp message immediately, slots go fast!</span>
+  </div>
+  <div class="section-label">// AVAILABLE NUMBERS</div>
+  <div class="number-list" id="number-list"></div>
+</div>
+
+<!-- WHATSAPP BOTTOM SHEET -->
+<div class="wa-overlay" id="wa-overlay">
+  <div class="wa-sheet">
+    <div class="wa-handle"></div>
+    <div class="wa-number-preview" id="wa-number-display"></div>
+    <div class="wa-title">Claim This Number 🔐</div>
+    <div class="wa-sub">Your message is ready. Tap below, open WhatsApp and hit <strong>Send</strong> immediately.</div>
+    <div class="wa-alert">
+      <i class="fas fa-triangle-exclamation"></i>
+      <span><strong>Do NOT edit or delete the message.</strong> Send it exactly as it appears — slots are claimed fast!</span>
+    </div>
+    <button class="wa-btn" id="wa-open-btn">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp">
+      Open WhatsApp & Send Now
+    </button>
+    <button class="wa-cancel" onclick="closeWA()">Cancel</button>
+  </div>
+</div>
+
+<div id="toast-box"></div>
+
+<script>
+const FLAG_CODES = {
+  "United Kingdom":"gb","Germany":"de","France":"fr","Netherlands":"nl",
+  "Sweden":"se","Italy":"it","Spain":"es","Poland":"pl","Belgium":"be",
+  "Portugal":"pt","Austria":"at","Switzerland":"ch","Denmark":"dk",
+  "Norway":"no","Finland":"fi","Czech Republic":"cz","Romania":"ro",
+  "Hungary":"hu","Greece":"gr","Ireland":"ie","USA":"us","Canada":"ca"
+};
+
+function flagURL(c) {
+  return `https://flagcdn.com/w80/${FLAG_CODES[c]||"un"}.png`;
+}
+
+function buildGrid() {
+  const grid = document.getElementById('country-grid');
+  for (const country in NUMBERS) {
+    const card = document.createElement('div');
+    card.className = 'country-card';
+    card.innerHTML = `
+      <img class="flag-img" src="${flagURL(country)}" alt="${country}" loading="lazy">
+      <div>
+        <div class="country-name">${country}</div>
+        <div class="country-count">${NUMBERS[country].length} numbers</div>
+      </div>`;
+    card.onclick = () => openCountry(country);
+    grid.appendChild(card);
+  }
+}
+
+let currentCountry = '';
+
+function openCountry(country) {
+  currentCountry = country;
+  document.getElementById('selected-country-name').textContent = country;
+  document.getElementById('selected-flag').src = flagURL(country);
+  const list = document.getElementById('number-list');
+  list.innerHTML = '';
+  NUMBERS[country].forEach(num => {
+    const item = document.createElement('div');
+    item.className = 'number-item';
+    item.innerHTML = `
+      <div class="num-left">
+        <img class="num-flag" src="${flagURL(country)}" alt="${country}">
+        <div>
+          <div class="num-text">${num}</div>
+          <div class="num-tag">Virtual · SMS ready</div>
+        </div>
+      </div>
+      <div class="num-arrow"><i class="fab fa-whatsapp"></i></div>`;
+    item.onclick = () => claimNumber(num);
+    list.appendChild(item);
+  });
+  showView('view-numbers');
+}
+
+function claimNumber(num) {
+  document.getElementById('wa-number-display').textContent = num;
+  const msg = WA_MESSAGE
+    .replace('{NUMBER}', num)
+    .replace('{COUNTRY}', currentCountry);
+  document.getElementById('wa-open-btn').onclick = () => {
+    window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank');
+    showToast("⚡ Opening WhatsApp — send the message now!");
+  };
+  document.getElementById('wa-overlay').classList.add('show');
+}
+
+function closeWA() {
+  document.getElementById('wa-overlay').classList.remove('show');
+}
+
+function showView(id) {
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+function goBack() { showView('view-countries'); }
+
+function showToast(msg) {
+  const box = document.getElementById('toast-box');
+  const t = document.createElement('div');
+  t.className = 'toast'; t.textContent = msg;
+  box.appendChild(t);
+  setTimeout(() => t.remove(), 3000);
+}
+
+document.getElementById('wa-overlay').addEventListener('click', function(e) {
+  if (e.target === this) closeWA();
+});
+
+buildGrid();
+</script>
+</body>
+</html>
